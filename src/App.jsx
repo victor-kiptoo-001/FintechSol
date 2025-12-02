@@ -42,7 +42,8 @@ const Navbar = () => {
       <div className="container mx-auto px-6 flex justify-between items-center">
         {/* Brand Logo */}
         <a href="#home" className="flex items-center gap-3 group">
-          <div className="relative w-10 h-10 flex items-center justify-center bg-white rounded-full p-1 shadow-sm">
+          {/* INCREASED LOGO SIZE: w-16 h-16 (64px) */}
+          <div className="relative w-16 h-16 flex items-center justify-center bg-white rounded-full p-1 shadow-sm">
              <img 
               src="/LOGO.jpeg" 
               alt="Logo" 
@@ -53,11 +54,11 @@ const Navbar = () => {
               }} 
             />
             {/* Fallback Icon if image fails */}
-            <Shield className="text-[#002b5c] w-6 h-6 hidden" />
+            <Shield className="text-[#002b5c] w-8 h-8 hidden" />
           </div>
           <div className={`flex flex-col leading-tight ${scrolled ? 'text-[#002b5c]' : 'text-white'}`}>
-            <span className="font-extrabold text-xl tracking-tight">FIN-TECH</span>
-            <span className="text-[10px] font-bold tracking-[0.2em] text-[#b30000]">SOLUTIONS</span>
+            <span className="font-extrabold text-2xl tracking-tight">FIN-TECH</span>
+            <span className="text-xs font-bold tracking-[0.2em] text-[#b30000]">SOLUTIONS</span>
           </div>
         </a>
 
@@ -422,7 +423,8 @@ const FloatingWhatsApp = () => (
 /* --- MAIN APP --- */
 function App() {
   return (
-    <div className="font-sans text-gray-800 bg-white scroll-smooth">
+    // ADDED OVERFLOW-X-HIDDEN to fix right-side whitespace
+    <div className="font-sans text-gray-800 bg-white scroll-smooth overflow-x-hidden">
       <Navbar />
       <Hero />
       <Services />
